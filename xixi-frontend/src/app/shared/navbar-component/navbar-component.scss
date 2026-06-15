@@ -1,0 +1,463 @@
+// =====================================================
+// NAVBAR XI-XI - ESTILO LIMPIO / TIENDA MODERNA
+// =====================================================
+
+// Paleta clara
+$nav-bg: #ffffff;
+$nav-border: rgba(15, 23, 42, 0.06);
+$nav-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+
+$nav-text-main: #0f172a;
+$nav-text-muted: #64748b;
+$nav-text-soft: #6b7280;
+
+$accent-main: #0f766e; // verde azulado
+$accent-main-soft: rgba(15, 118, 110, 0.08);
+$accent-main-border: rgba(15, 118, 110, 0.22);
+
+$danger: #ef4444;
+
+$surface-pill: #f3f4f6;
+$surface-hover: #e5e7eb;
+
+// =====================================================
+// CONTENEDOR
+// =====================================================
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: $nav-bg;
+  border-bottom: 1px solid $nav-border;
+  box-shadow: $nav-shadow;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+// =====================================================
+// IZQUIERDA: LOGO + LINKS
+// =====================================================
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+// Logo
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+
+  .logo-mark {
+    background: $accent-main;
+    color: #ecfeff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $nav-text-main;
+  }
+
+  &:hover .logo-text {
+    color: $accent-main;
+  }
+}
+
+// Links principales (desktop)
+.nav-main-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+
+  a {
+    font-size: 0.9rem;
+    color: $nav-text-soft;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 0.15rem;
+    transition: color 0.18s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.18rem;
+      height: 2px;
+      width: 0;
+      border-radius: 999px;
+      background: $accent-main;
+      transition: width 0.18s ease;
+    }
+
+    &:hover {
+      color: $nav-text-main;
+    }
+
+    &.active {
+      color: $accent-main;
+    }
+
+    &.active::after {
+      width: 100%;
+    }
+  }
+}
+
+// =====================================================
+// DROPDOWN DE CATEGORÍAS (DESKTOP)
+// =====================================================
+
+.nav-dropdown {
+  position: relative;
+
+  .nav-dropdown-toggle {
+    border: 1px solid $nav-border;
+    background: #f9fafb;
+    color: $nav-text-soft;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+
+    .chevron {
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-right: 2px solid $nav-text-muted;
+      border-bottom: 2px solid $nav-text-muted;
+      transform: rotate(45deg) translateY(-1px);
+      transition: transform 0.18s ease;
+    }
+
+    &.open .chevron {
+      transform: rotate(-135deg) translateY(1px);
+    }
+
+    &:hover {
+      background: #f3f4f6;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: $nav-text-main;
+    }
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    min-width: 220px;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    padding: 0.4rem 0;
+    z-index: 50;
+
+    a {
+      display: block;
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      color: $nav-text-soft;
+      text-decoration: none;
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+
+      &:hover {
+        background: $accent-main-soft;
+        color: $accent-main;
+      }
+    }
+  }
+}
+
+// =====================================================
+// DERECHA: CARRITO + USUARIO + AUTH + MENÚ MOBILE
+// =====================================================
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+// Carrito
+.cart {
+  position: relative;
+  text-decoration: none;
+  color: $nav-text-main;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: $surface-pill;
+  border: 1px solid transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.1s ease,
+    box-shadow 0.18s ease;
+
+  .cart-icon {
+    font-size: 1.2rem;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: $accent-main;
+    color: #ecfeff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 1px #e5e7eb;
+  }
+
+  &:hover {
+    background: $surface-hover;
+    border-color: $accent-main-border;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+  }
+}
+
+// Usuario logueado
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .user-greeting {
+    font-size: 0.7rem;
+    color: $nav-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  .user-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $nav-text-main;
+  }
+}
+
+// Botones tipo link
+.btn-link {
+  border: none;
+  background: transparent;
+  color: $nav-text-soft;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.1rem;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.18s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+
+  &.secondary {
+    color: $accent-main;
+  }
+
+  &.danger {
+    color: $danger;
+  }
+}
+
+// Auth links (no logueado)
+.auth-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  a {
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: $nav-text-soft;
+  }
+
+  .btn-primary {
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: $accent-main;
+    color: #ecfeff;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(15, 118, 110, 0.28);
+    transform: translateY(0);
+    transition:
+      box-shadow 0.18s ease,
+      transform 0.1s ease,
+      filter 0.15s ease;
+
+    &:hover {
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.38);
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+  }
+}
+
+// Botón hamburguesa
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  flex-direction: column;
+
+  span {
+    height: 2px;
+    border-radius: 999px;
+    background: $nav-text-main;
+    width: 1.1rem;
+  }
+
+  &:hover {
+    background: $surface-pill;
+  }
+}
+
+// =====================================================
+// MENÚ MOBILE
+// =====================================================
+
+.mobile-menu {
+  display: none;
+  border-top: 1px solid $nav-border;
+  background: #ffffff;
+  padding: 0.6rem 1.5rem 0.9rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+
+  a {
+    display: block;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    color: $nav-text-soft;
+    text-decoration: none;
+
+    &:hover {
+      color: $nav-text-main;
+    }
+
+    &.active {
+      color: $accent-main;
+      font-weight: 500;
+    }
+  }
+}
+
+.mobile-categories {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.6);
+
+  .mobile-categories-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $nav-text-muted;
+    margin-bottom: 0.25rem;
+  }
+
+  a {
+    font-size: 0.85rem;
+  }
+}
+
+// =====================================================
+// RESPONSIVE
+// =====================================================
+
+@media (max-width: 900px) {
+  .navbar-inner {
+    padding-inline: 1rem;
+  }
+
+  .nav-main-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 540px) {
+  .navbar-inner {
+    gap: 0.75rem;
+  }
+
+  .user {
+    display: none;
+  }
+
+  .auth-links .btn-primary {
+    padding-inline: 0.8rem;
+  }
+}
